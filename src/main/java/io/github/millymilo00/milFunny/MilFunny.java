@@ -45,7 +45,7 @@ public final class MilFunny extends JavaPlugin {
     }
 
     private void setupConfig() {
-        config.addDefault("bannedcommands", Arrays.asList("op", "gamerule", "addopme", "removeopme", "removecandidate", "seed"));
+        config.addDefault("bannedcommands", Arrays.asList("mf", "milfunny", "op", "gamerule", "seed"));
         config.options().copyDefaults(true);
         saveConfig();
     }
