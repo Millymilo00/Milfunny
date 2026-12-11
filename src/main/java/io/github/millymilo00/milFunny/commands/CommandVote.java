@@ -31,8 +31,8 @@ public class CommandVote implements CommandExecutor {
         boolean voteYes = true;
         String[] votes = null;
         if (player.getStatistic(Statistic.CHEST_OPENED) < 10 || player.getStatistic(Statistic.MOB_KILLS) < 30 || player.getStatistic(Statistic.PLAY_ONE_MINUTE) < 216000 && player.getStatistic(Statistic.CRAFT_ITEM) < 10) {
-//            player.sendMessage("You are not active enough to vote!");
-//            return true;
+            player.sendMessage("You are not active enough to vote!");
+            return true;
         }
 
         if (args.length < 2) { return false; }
