@@ -25,11 +25,10 @@ public class CommandHunt implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!(sender instanceof Player)) {
+        if (!(sender instanceof Player player)) {
             sender.sendMessage("Players only!");
             return true;
         }
-        Player player = (Player) sender;
         Location shortestDist = UtilItemMark.getShortestDist(player.getLocation(), markedPlayers);
         if (shortestDist == null) {
             sender.sendMessage(ChatColor.YELLOW + "There are no players with marked items");
@@ -39,9 +38,10 @@ public class CommandHunt implements CommandExecutor {
         player.setCompassTarget(shortestDist);
         ItemMeta itemMeta = compass.getItemMeta();
         itemMeta.setDisplayName(ChatColor.AQUA + "Marked Player Locator");
-        itemMeta.setLore(Arrays.asList(new String[]{"Interact while holding to update", "t"}));
+        itemMeta.setLore(List.of("Interact while holding to update"));
         compass.setItemMeta(itemMeta);
         player.getInventory().addItem(compass);
+        player.sendMessage(ChatColor.AQUA + "Locating a marked player");
         return true;
     }
 }

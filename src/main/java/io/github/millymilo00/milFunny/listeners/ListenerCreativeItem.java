@@ -5,7 +5,6 @@ import io.github.millymilo00.milFunny.utils.UtilItemMark;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCreativeEvent;
 
 public class ListenerCreativeItem implements Listener {

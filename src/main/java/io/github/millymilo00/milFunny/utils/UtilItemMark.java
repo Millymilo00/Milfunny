@@ -35,7 +35,7 @@ public class UtilItemMark {
             return null;
         }
         for (Player plr : markedPlayers) {
-            if (plrLoc.distance(plr.getLocation()) < plrLoc.distance(shortestDist)) {
+            if (shortestDist == null || plrLoc.distance(plr.getLocation()) < plrLoc.distance(shortestDist)) {
                 shortestDist = plr.getLocation();
             }
         }

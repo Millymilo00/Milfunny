@@ -31,22 +31,18 @@ public class ListenerCommand implements Listener {
         // Intercept /give to add admin mark
         if ("give".equals(inCommand) && splitCommand.length > 2) {
             String newItem;
-            if (splitCommand[2].contains("{")) {
-                if (splitCommand[2].contains("Lore:")) {
-                    int lorePos = splitCommand[2].indexOf("Lore:[") + 6;
-                    newItem = splitCommand[2].substring(0, lorePos) + "'[{\"text\":\"Admin Marked\",\"italic\":false}]'," + splitCommand[2].substring(lorePos);
-                }
-                else if (splitCommand[2].contains("display:")) {
-                    int displayPos = splitCommand[2].indexOf("display:{") + 9;
-                    newItem = splitCommand[2].substring(0, displayPos) + "Lore:['[{\"text\":\"Admin Marked\",\"italic\":false}]']," + splitCommand[2].substring(displayPos);
+            if (splitCommand[2].contains("[")) {
+                if (splitCommand[2].contains("lore=")) {
+                    int lorePos = splitCommand[2].indexOf("lore=[") + 6;
+                    newItem = splitCommand[2].substring(0, lorePos) + "[{\"text\":\"Admin Marked\",\"italic\":false}]," + splitCommand[2].substring(lorePos);
                 }
                 else {
-                    int curlPos = splitCommand[2].indexOf("{") + 1;
-                    newItem = splitCommand[2].substring(0, curlPos) + "display:{Lore:['[{\"text\":\"Admin Marked\",\"italic\":false}]']}," + splitCommand[2].substring(curlPos);
+                    int brakPos = splitCommand[2].indexOf("[") + 1;
+                    newItem = splitCommand[2].substring(0, brakPos) + "lore=[[{\"text\":\"Admin Marked\",\"italic\":false}]]," + splitCommand[2].substring(brakPos);
                 }
             }
             else {
-                newItem = splitCommand[2] + "{display:{Lore:['[{\"text\":\"Admin Marked\",\"italic\":false}]']}}";
+                newItem = splitCommand[2] + "[lore=[[{\"text\":\"Admin Marked\",\"italic\":false}]]]";
             }
             // if we add more interceptions this will have to be changed
             splitCommand[2] = newItem;

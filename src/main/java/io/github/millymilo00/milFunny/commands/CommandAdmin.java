@@ -26,6 +26,10 @@ public class CommandAdmin implements CommandExecutor {
             if ("mark".equals(args[0])) {
                 return markItem(sender);
             }
+            else if ("test".equals(args[0])) {
+                sender.sendMessage(plugin.markedPlayers.toString());
+                return true;
+            }
         }
         else if (args.length == 3) {
             if ("opme".equals(args[0])) {

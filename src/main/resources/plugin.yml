@@ -2,7 +2,7 @@ name: milFunny
 version: '${version}'
 
 main: io.github.millymilo00.milFunny.MilFunny
-api-version: '1.14'
+api-version: '26.2'
 
 commands:
   opme:
